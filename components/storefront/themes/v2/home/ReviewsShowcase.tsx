@@ -54,7 +54,7 @@ export default function ReviewsShowcase({ initialReviews }: V2ReviewsShowcasePro
     <section
       id="reviews-section"
       aria-label="Customer Reviews and Testimonials"
-      className="py-12 sm:py-16 bg-[var(--sf-v2-ivory)] border-t border-[var(--sf-v2-border-warm)]"
+      className="py-12 sm:py-16 bg-[var(--sf-v2-ivory)]"
     >
       <div className="sf-v2-container space-y-6 sm:space-y-8">
         <SectionHeading

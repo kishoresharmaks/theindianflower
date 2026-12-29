@@ -301,17 +301,15 @@ export default function StoreHeader({
         <AnnouncementBar storePhone={storePhone} onTrackClick={handleTrack} />
       </div>
 
-      {/* Floating Single-Row Frosted-Glass Pill Header (~64px desktop) */}
+      {/* Full-Width Seamless Frosted-Glass Sticky Header (~64px desktop) */}
       <header
         ref={headerShellRef}
-        className="sticky top-2 sm:top-3 z-40 w-full pointer-events-none px-3 sm:px-6"
+        className={`sticky top-0 z-40 w-full sf-v2-glass-pill ${
+          isScrolled ? 'sf-v2-glass-pill-scrolled' : ''
+        }`}
       >
-        <div className="max-w-[1360px] mx-auto relative">
-          <div
-            className={`pointer-events-auto h-14 sm:h-16 px-3 sm:px-5 rounded-full flex items-center justify-between gap-2 sm:gap-4 sf-v2-glass-pill ${
-              isScrolled ? 'sf-v2-glass-pill-scrolled' : ''
-            }`}
-          >
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 relative">
+          <div className="h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
             {/* Left: Mobile Menu + Brand Logo */}
             <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink-0">
               <button

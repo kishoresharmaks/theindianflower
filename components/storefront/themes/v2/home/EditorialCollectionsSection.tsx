@@ -45,7 +45,7 @@ export default function EditorialCollectionsSection({
   return (
     <section
       aria-label="Floral Collections by Category"
-      className="py-6 sm:py-10 bg-[var(--sf-v2-ivory)] border-b border-[var(--sf-v2-border-warm)]"
+      className="py-6 sm:py-10 bg-[var(--sf-v2-ivory)]"
     >
       <div className="sf-v2-container space-y-6 sm:space-y-8">
         {homeCategories.map((category, idx) => {
@@ -60,7 +60,7 @@ export default function EditorialCollectionsSection({
               key={category._id || slug || category.name}
               id={`category-${slug}`}
               className={`scroll-mt-24 sm:scroll-mt-28 ${
-                idx > 0 ? 'pt-6 sm:pt-8 border-t border-[var(--sf-v2-border-warm)]' : ''
+                idx > 0 ? 'pt-6 sm:pt-8' : ''
               }`}
               style={
                 idx > 0

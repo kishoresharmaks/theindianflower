@@ -83,7 +83,7 @@ export default function HeroSection({
     : 'aspect-[16/9] sm:aspect-[1920/650] max-h-[340px] sm:max-h-[480px]';
 
   return (
-    <section className="w-full bg-[var(--sf-v2-ivory)] pt-3 sm:pt-6 pb-6 sm:pb-8 border-b border-[var(--sf-v2-border-warm)]">
+    <section className="w-full bg-[var(--sf-v2-ivory)] pt-4 sm:pt-6 pb-6 sm:pb-8">
       <div className="sf-v2-container space-y-3.5 sm:space-y-6">
         {/* Editorial Banner Frame (Matched to app/page.tsx LCP Preload) */}
         <div

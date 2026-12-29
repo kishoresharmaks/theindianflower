@@ -30,7 +30,7 @@ export default function FeaturedCategories({
   return (
     <section
       aria-labelledby="v2-featured-categories-heading"
-      className="py-10 sm:py-14 bg-[var(--sf-v2-ivory-soft)] border-b border-[var(--sf-v2-border-warm)]"
+      className="py-10 sm:py-14 bg-[var(--sf-v2-ivory-soft)]"
     >
       <div className="sf-v2-container space-y-6 sm:space-y-8">
         <SectionHeading

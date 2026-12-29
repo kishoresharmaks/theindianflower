@@ -57,7 +57,7 @@ export default function BrandStorySection() {
   return (
     <section
       aria-labelledby="v2-brand-story-heading"
-      className="py-12 sm:py-16 bg-[var(--sf-v2-ivory-soft)] border-b border-[var(--sf-v2-border-warm)]"
+      className="py-12 sm:py-16 bg-[var(--sf-v2-ivory-soft)]"
       style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 540px' }}
     >
       <div className="sf-v2-container space-y-8 sm:space-y-10">

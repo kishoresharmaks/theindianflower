@@ -25,7 +25,7 @@ export default function OccasionShowcase({
   return (
     <section
       aria-labelledby="v2-occasion-showcase-heading"
-      className="py-12 sm:py-16 bg-[var(--sf-v2-surface)] border-b border-[var(--sf-v2-border-warm)]"
+      className="py-12 sm:py-16 bg-[var(--sf-v2-surface)]"
       style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 420px' }}
     >
       <div className="sf-v2-container space-y-6 sm:space-y-8">

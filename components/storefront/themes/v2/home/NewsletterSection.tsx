@@ -35,7 +35,7 @@ export default function NewsletterSection({
   return (
     <section
       aria-labelledby="v2-newsletter-heading"
-      className="py-12 sm:py-16 bg-[var(--sf-v2-surface)] border-t border-[var(--sf-v2-border-warm)]"
+      className="py-12 sm:py-16 bg-[var(--sf-v2-surface)]"
       style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 320px' }}
     >
       <div className="sf-v2-container">

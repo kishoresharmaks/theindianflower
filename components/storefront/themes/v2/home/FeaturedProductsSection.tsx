@@ -44,7 +44,7 @@ export default function FeaturedProductsSection({
 
   if (isSearching) {
     return (
-      <section className="py-10 sm:py-14 bg-[var(--sf-v2-surface)] border-b border-[var(--sf-v2-border-warm)]">
+      <section className="py-10 sm:py-14 bg-[var(--sf-v2-surface)]">
         <div className="sf-v2-container space-y-6">
           <SectionHeading
             eyebrow="Search Results"
@@ -94,7 +94,7 @@ export default function FeaturedProductsSection({
   return (
     <section
       aria-labelledby="v2-featured-products-heading"
-      className="py-10 sm:py-16 bg-[var(--sf-v2-surface)] border-b border-[var(--sf-v2-border-warm)]"
+      className="py-10 sm:py-16 bg-[var(--sf-v2-surface)]"
     >
       <div className="sf-v2-container space-y-6 sm:space-y-8">
         <SectionHeading
