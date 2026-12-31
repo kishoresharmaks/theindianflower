@@ -212,12 +212,6 @@ export default function StoreFooter({
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-white inline-flex items-center gap-1 py-0.5">
-                  <ArrowRight className="w-3 h-3 text-emerald-300" aria-hidden="true" />
-                  <span>Floral Blog &amp; Guides</span>
-                </Link>
-              </li>
-              <li>
                 <Link
                   href="/shop"
                   onClick={() => handleCategoryClick('All')}

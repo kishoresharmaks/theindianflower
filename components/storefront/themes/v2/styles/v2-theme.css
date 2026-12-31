@@ -6,33 +6,37 @@
  * ========================================================================== */
 
 .sf-v2 {
-  /* Brand Greens */
-  --sf-v2-brand-950: #0b3b24;
-  --sf-v2-brand-900: #134633;
-  --sf-v2-brand-800: #1c563f;
-  --sf-v2-brand-700: #2f6b4f;
-  --sf-v2-brand-600: #3f8061;
-  --sf-v2-brand-100: #eaf2ec;
-  --sf-v2-brand-50: #f4f8f4;
+  /* Brand Deep Forest Greens (matched from reference palette) */
+  --sf-v2-brand-950: #06281a;
+  --sf-v2-brand-900: #08351e;
+  --sf-v2-brand-800: #0f4528;
+  --sf-v2-brand-700: #155233;
+  --sf-v2-brand-600: #256b46;
+  --sf-v2-brand-100: #e9f0ea;
+  --sf-v2-brand-50: #f3f6f1;
 
-  /* Muted Floral Pink Accents */
-  --sf-v2-rose-700: #a83d5a;
-  --sf-v2-rose-600: #c85a78;
-  --sf-v2-rose-100: #fbecef;
+  /* Champagne & Antique Gold Accents (replaces rose-pink; WCAG AA safe) */
+  --sf-v2-gold-bright: #f8c868;
+  --sf-v2-gold: #e9ac42;
+  --sf-v2-gold-deep: #e0a838;
+  --sf-v2-gold-border: #dab75d;
+  --sf-v2-rose-700: #8c6214;
+  --sf-v2-rose-600: #b88424;
+  --sf-v2-rose-100: #faf0d7;
 
-  /* Warm Ivory & Surfaces */
-  --sf-v2-ivory: #faf6f0;
-  --sf-v2-ivory-soft: #fbf9f4;
+  /* Warm Cream & Ivory Surfaces */
+  --sf-v2-ivory: #f8f0e8;
+  --sf-v2-ivory-soft: #fcf7f1;
   --sf-v2-surface: #ffffff;
-  --sf-v2-surface-tinted: #f4f8f4;
+  --sf-v2-surface-tinted: #f3f6f1;
 
   /* Typography & Borders */
-  --sf-v2-text: #18231f;
-  --sf-v2-text-muted: #525c56;
-  --sf-v2-text-subtle: #5e6861;
-  --sf-v2-border: #e5e7eb;
-  --sf-v2-border-warm: #e6dfd3;
-  --sf-v2-border-botanical: #d9e6dc;
+  --sf-v2-text: #102418;
+  --sf-v2-text-muted: #46574c;
+  --sf-v2-text-subtle: #55665b;
+  --sf-v2-border: #e6dfd2;
+  --sf-v2-border-warm: #e4d8c3;
+  --sf-v2-border-botanical: #d2e0d4;
 
   /* Radii & Shadows */
   --sf-v2-radius-xs: 6px;
@@ -178,12 +182,13 @@
 }
 
 .sf-v2 .sf-v2-btn-rose {
-  background-color: var(--sf-v2-rose-700);
-  color: #ffffff;
+  background-color: var(--sf-v2-gold);
+  color: var(--sf-v2-brand-950);
+  border: 1px solid var(--sf-v2-gold-border);
 }
 
 .sf-v2 .sf-v2-btn-rose:hover {
-  background-color: var(--sf-v2-rose-600);
+  background-color: var(--sf-v2-gold-bright);
 }
 
 /* Card Variants */

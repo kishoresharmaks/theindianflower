@@ -1,19 +1,3 @@
-import fs from 'fs';
-import path from 'path';
-
-const wpBlogRedirects = (() => {
-  try {
-    const p = path.join(process.cwd(), 'lib', 'wpBlogRedirects.json');
-    const items = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return items.flatMap((r) => [
-      { source: r.source, destination: r.destination, permanent: true },
-      { source: `${r.source}/`, destination: r.destination, permanent: true },
-    ]);
-  } catch {
-    return [];
-  }
-})();
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // output: 'standalone', // Disabled so standard `pm2 / next start` runs cleanly without standalone warning
@@ -294,7 +278,6 @@ const nextConfig = {
         destination: '/checkout',
         permanent: true,
       },
-      ...wpBlogRedirects,
     ];
   },
   async headers() {

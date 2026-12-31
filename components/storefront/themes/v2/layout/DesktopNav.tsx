@@ -270,15 +270,6 @@ export default function DesktopNav({
 
           <li className="shrink-0">
             <Link
-              href="/blog"
-              className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium tracking-wide text-[var(--sf-v2-text-muted)] hover:text-[var(--sf-v2-brand-900)] hover:bg-[var(--sf-v2-brand-100)]/60 transition-colors"
-            >
-              Blog
-            </Link>
-          </li>
-
-          <li className="shrink-0">
-            <Link
               href="/contact"
               className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium tracking-wide text-[var(--sf-v2-text-muted)] hover:text-[var(--sf-v2-brand-900)] hover:bg-[var(--sf-v2-brand-100)]/60 transition-colors"
             >

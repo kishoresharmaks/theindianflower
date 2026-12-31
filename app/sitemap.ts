@@ -3,9 +3,7 @@ import connectToDatabase from '@/lib/db';
 import Product from '@/models/Product';
 import Category from '@/models/Category';
 import Policy from '@/models/Policy';
-import Blog from '@/models/Blog';
 import { DEFAULT_POLICIES } from '@/lib/defaultPolicies';
-import { DEFAULT_BLOGS } from '@/lib/defaultBlogs';
 import { CANONICAL_STOREFRONT_CATEGORIES } from '@/lib/storefrontDefaults';
 import { getSiteUrl } from '@/lib/siteUrl';
 
@@ -195,36 +193,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   } catch (error) {
     console.error('Error fetching products for sitemap:', error);
-  }
-
-  // 5. Dynamic Blog & Floral Care Guides (/blog/[slug])
-  try {
-    const dbBlogs = await Blog.find(
-      { isPublished: true, 'seo.noIndex': { $ne: true } },
-      'slug updatedAt publishedAt createdAt'
-    ).lean();
-    const blogList =
-      dbBlogs && dbBlogs.length > 0
-        ? dbBlogs
-        : DEFAULT_BLOGS.filter((b) => b.isPublished && !b.seo?.noIndex);
-
-    blogList.forEach((b: any) => {
-      routes.push({
-        url: `${baseUrl}/blog/${b.slug}`,
-        lastModified: safeDate(b.updatedAt || b.publishedAt || b.createdAt, LAST_LAYOUT_UPDATE),
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      });
-    });
-  } catch (error) {
-    DEFAULT_BLOGS.filter((b) => b.isPublished && !b.seo?.noIndex).forEach((b) => {
-      routes.push({
-        url: `${baseUrl}/blog/${b.slug}`,
-        lastModified: LAST_LAYOUT_UPDATE,
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      });
-    });
   }
 
   return routes;

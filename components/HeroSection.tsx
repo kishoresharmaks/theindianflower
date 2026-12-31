@@ -188,8 +188,7 @@ export default function HeroSection({
                       className="w-full h-full object-cover object-center select-none pointer-events-none"
                       loading={idx === 0 ? 'eager' : 'lazy'}
                       decoding={idx === 0 ? 'sync' : 'async'}
-                      // @ts-ignore
-                      fetchpriority={idx === 0 ? 'high' : undefined}
+                      fetchPriority={idx === 0 ? 'high' : undefined}
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         if (!target.src.includes('b1.webp') && !target.src.includes('b1.jpg')) {

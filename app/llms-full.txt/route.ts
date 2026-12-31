@@ -132,7 +132,6 @@ export async function GET() {
     `- [Full Shop Catalog](${siteUrl}/shop)`,
     `- [About Us](${siteUrl}/about)`,
     `- [Contact Us](${siteUrl}/contact)`,
-    `- [Floral & Heritage Blog](${siteUrl}/blog)`,
     `- [Shipping Policy](${siteUrl}/policy/shipping-policy)`,
     `- [Refund & Cancellation Policy](${siteUrl}/policy/refund-policy)`,
     `- [Privacy Policy](${siteUrl}/policy/privacy-policy)`,

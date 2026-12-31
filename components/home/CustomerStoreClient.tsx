@@ -559,30 +559,16 @@ export default function CustomerStoreClient({
     const handleCloseCart = () => setIsCartOpen(false);
     const handleOpenWishlist = () => setIsWishlistOpen(true);
     const handleCloseWishlist = () => setIsWishlistOpen(false);
-    const handleAuthChanged = () => {
-      fetch('/api/customer/me')
-        .then((res) => res.json())
-        .then((data) => {
-          if (data && data.success && data.customer) {
-            setCustomer(data.customer);
-            if (data.loyaltyConfig) setLoyaltyConfig(data.loyaltyConfig);
-          }
-        })
-        .catch(() => {});
-    };
-
     window.addEventListener('open-cart', handleOpenCart);
     window.addEventListener('close-cart', handleCloseCart);
     window.addEventListener('open-wishlist', handleOpenWishlist);
     window.addEventListener('close-wishlist', handleCloseWishlist);
-    window.addEventListener('customer-auth-changed', handleAuthChanged);
 
     return () => {
       window.removeEventListener('open-cart', handleOpenCart);
       window.removeEventListener('close-cart', handleCloseCart);
       window.removeEventListener('open-wishlist', handleOpenWishlist);
       window.removeEventListener('close-wishlist', handleCloseWishlist);
-      window.removeEventListener('customer-auth-changed', handleAuthChanged);
     };
   }, []);
 

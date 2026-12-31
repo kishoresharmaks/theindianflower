@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/db';
 import Blog from '@/models/Blog';
 import { requireAdminPermission, unauthenticatedResponse } from '@/lib/authCheck';
-import { DEFAULT_BLOGS, calculateReadTime, generateSlug } from '@/lib/defaultBlogs';
+import { calculateReadTime, generateSlug } from '@/lib/defaultBlogs';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,29 +47,7 @@ export async function GET(request: NextRequest) {
       ];
     }
 
-    let blogs = await Blog.find(query).sort({ publishedAt: -1, createdAt: -1 }).lean();
-
-    // Auto-seed default blogs if database collection is completely empty
-    if ((!blogs || blogs.length === 0) && !fetchAll && !category && !search) {
-      const totalInDb = await Blog.countDocuments();
-      if (totalInDb === 0) {
-        try {
-          await Blog.insertMany(DEFAULT_BLOGS);
-          blogs = await Blog.find({ isPublished: true })
-            .sort({ publishedAt: -1, createdAt: -1 })
-            .lean();
-        } catch (seedErr) {
-          console.warn('Could not auto-seed blogs into MongoDB:', seedErr);
-        }
-      }
-      if (!blogs || blogs.length === 0) {
-        return NextResponse.json({
-          success: true,
-          count: DEFAULT_BLOGS.length,
-          data: DEFAULT_BLOGS,
-        });
-      }
-    }
+    const blogs = await Blog.find(query).sort({ publishedAt: -1, createdAt: -1 }).lean();
 
     return NextResponse.json({
       success: true,
@@ -79,7 +57,7 @@ export async function GET(request: NextRequest) {
   } catch (error: any) {
     console.error('API /api/blogs GET error:', error);
     return NextResponse.json(
-      { success: false, message: error.message || 'Failed to fetch blogs', data: DEFAULT_BLOGS },
+      { success: false, message: error.message || 'Failed to fetch blogs', data: [] },
       { status: 500 }
     );
   }

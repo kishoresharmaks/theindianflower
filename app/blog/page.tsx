@@ -19,7 +19,6 @@ import { StoreHeader, StoreFooter } from '@/components/storefront/themes/v2/layo
 import JsonLd from '@/components/JsonLd';
 import connectToDatabase from '@/lib/db';
 import Blog from '@/models/Blog';
-import { DEFAULT_BLOGS, IBlogPostItem } from '@/lib/defaultBlogs';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { buildMetadata, SITE_BRAND } from '@/lib/seo';
 import { getPublicStorefrontSettings, getStorefrontCategories } from '@/lib/storefrontData';
@@ -46,16 +45,7 @@ async function getBlogData() {
       getStorefrontCategories(),
     ]);
 
-    let blogs: any[] = dbBlogs;
-    if (!blogs || blogs.length === 0) {
-      // Auto-seed if empty
-      try {
-        await Blog.insertMany(DEFAULT_BLOGS);
-        blogs = await Blog.find({ isPublished: true }).sort({ publishedAt: -1, createdAt: -1 }).lean();
-      } catch (seedErr) {
-        blogs = DEFAULT_BLOGS;
-      }
-    }
+    const blogs: any[] = dbBlogs || [];
 
     return {
       blogs: blogs.map((b: any) => ({
@@ -73,7 +63,7 @@ async function getBlogData() {
   } catch (err) {
     console.error('Failed to load blog page data:', err);
     return {
-      blogs: DEFAULT_BLOGS,
+      blogs: [],
       storeSettings: null,
       categories: [],
     };
@@ -82,6 +72,10 @@ async function getBlogData() {
 
 export default async function BlogPage() {
   const { blogs, storeSettings, categories } = await getBlogData();
+  if (!blogs || blogs.length === 0) {
+    const { notFound } = await import('next/navigation');
+    notFound();
+  }
   const siteUrl = getSiteUrl();
 
   // Find hero spotlight post

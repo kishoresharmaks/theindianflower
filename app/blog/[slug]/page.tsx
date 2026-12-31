@@ -21,7 +21,6 @@ import { StoreHeader, StoreFooter } from '@/components/storefront/themes/v2/layo
 import JsonLd from '@/components/JsonLd';
 import connectToDatabase from '@/lib/db';
 import Blog from '@/models/Blog';
-import { DEFAULT_BLOGS, IBlogPostItem } from '@/lib/defaultBlogs';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { buildMetadata, SITE_BRAND } from '@/lib/seo';
 import { getPublicStorefrontSettings, getStorefrontCategories } from '@/lib/storefrontData';
@@ -38,13 +37,10 @@ interface BlogPostPageProps {
 const getCachedArticleBySlug = cache(async (slug: string) => {
   try {
     await connectToDatabase();
-    let article: any = await Blog.findOne({ slug, isPublished: true }).lean();
-    if (!article) {
-      article = DEFAULT_BLOGS.find((b) => b.slug === slug) as any;
-    }
+    const article: any = await Blog.findOne({ slug, isPublished: true }).lean();
     return article ? JSON.parse(JSON.stringify(article)) : null;
-  } catch (err) {
-    return DEFAULT_BLOGS.find((b) => b.slug === slug) || null;
+  } catch {
+    return null;
   }
 });
 
@@ -68,24 +64,17 @@ async function getArticleAndRelated(slug: string) {
       });
     }
 
-    let finalRelated = relatedPosts;
-    if (!finalRelated || finalRelated.length === 0) {
-      finalRelated = DEFAULT_BLOGS.filter((b) => b.slug !== slug).slice(0, 3) as any;
-    }
-
     return {
       article: finalArticle,
-      relatedPosts: finalRelated ? JSON.parse(JSON.stringify(finalRelated)) : [],
+      relatedPosts: relatedPosts ? JSON.parse(JSON.stringify(relatedPosts)) : [],
       storeSettings,
       categories: categoriesData.mainCategories,
     };
   } catch (err) {
     console.error('Failed to load blog article:', err);
-    const fallback = DEFAULT_BLOGS.find((b) => b.slug === slug);
-    const related = DEFAULT_BLOGS.filter((b) => b.slug !== slug).slice(0, 3);
     return {
-      article: fallback || null,
-      relatedPosts: related,
+      article: null,
+      relatedPosts: [],
       storeSettings: null,
       categories: [],
     };

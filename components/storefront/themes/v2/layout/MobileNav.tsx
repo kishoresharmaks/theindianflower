@@ -230,7 +230,6 @@ export default function MobileNav({
               { label: 'Home', href: '/' },
               { label: 'Shop All Flowers & Garlands', href: '/shop' },
               { label: 'About Our Story', href: '/about' },
-              { label: 'Floral Blog & Guides', href: '/blog' },
               { label: 'Contact Us', href: '/contact' },
             ].map((item) => (
               <Link

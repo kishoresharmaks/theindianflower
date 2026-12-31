@@ -37,8 +37,7 @@ export default async function CustomerStorePage() {
           as="image"
           imageSrcSet={mobileSrcSet}
           imageSizes={HERO_MOBILE_SIZES}
-          // @ts-ignore
-          fetchpriority="high"
+          fetchPriority="high"
           media="(max-width: 639px)"
         />
       )}
@@ -48,8 +47,7 @@ export default async function CustomerStorePage() {
           as="image"
           imageSrcSet={desktopSrcSet}
           imageSizes={HERO_DESKTOP_SIZES}
-          // @ts-ignore
-          fetchpriority="high"
+          fetchPriority="high"
           media="(min-width: 640px)"
         />
       )}

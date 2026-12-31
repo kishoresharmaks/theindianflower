@@ -37,7 +37,7 @@ const MobileNav = dynamic(() => import('./MobileNav'), { ssr: false });
 const SPRING_SETTLE = { type: 'spring' as const, bounce: 0, duration: 0.35 };
 const SPRING_SNAPPY = { type: 'spring' as const, bounce: 0, duration: 0.28 };
 
-type NavKey = 'home' | 'shop' | 'blog' | 'about' | 'contact';
+type NavKey = 'home' | 'shop' | 'about' | 'contact';
 
 export default function StoreHeader({
   cartItemCount,
@@ -83,8 +83,6 @@ export default function StoreHeader({
     pathname?.startsWith('/product') ||
     pathname?.startsWith('/product-category')
     ? 'shop'
-    : pathname?.startsWith('/blog')
-    ? 'blog'
     : pathname?.startsWith('/about')
     ? 'about'
     : pathname?.startsWith('/contact')
@@ -289,7 +287,6 @@ export default function StoreHeader({
   const navItems: { key: NavKey; label: string; href: string }[] = [
     { key: 'home', label: 'Home', href: '/' },
     { key: 'shop', label: 'Shop', href: '/shop' },
-    { key: 'blog', label: 'Blog', href: '/blog' },
     { key: 'about', label: 'About', href: '/about' },
     { key: 'contact', label: 'Contact', href: '/contact' },
   ];
@@ -531,7 +528,7 @@ export default function StoreHeader({
               >
                 <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Cart</span>
-                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--sf-v2-rose-700)] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#e9ac42] text-[#06281a] text-[10px] font-bold flex items-center justify-center tabular-nums">
                   {activeCartCount}
                 </span>
               </motion.button>
